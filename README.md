@@ -10,6 +10,8 @@ The home page for my World of Warcraft roleplay projects: **https://wickedhansch
 
 A single static `index.html`, no build step. Served by GitHub Pages from the `main` branch.
 
+This site and the projects it presents were built with the help of [Claude](https://claude.ai), Anthropic's AI assistant.
+
 Banners and screenshots in `assets/` come from the project repositories and are covered by their MIT licenses.
 
 <sub>Unofficial fan projects, not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</sub>
