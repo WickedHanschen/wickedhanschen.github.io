@@ -12,7 +12,7 @@ A single static `index.html`, no build step. Served by GitHub Pages from the `ma
 
 <img alt="Vibecoded" src="https://img.shields.io/badge/vibecoded-claude-orange?logo=claude&logoColor=orange">
 
-Proudly vibecoded: this site and every project it presents were coded by [Claude](https://claude.ai), Anthropic's AI, from my ideas and prompts.
+Vibecoded with Claude: the code for this site and for the projects it presents was written by [Claude](https://claude.ai), Anthropic's AI, following my ideas and directions.
 
 Banners and screenshots in `assets/` come from the project repositories and are covered by their MIT licenses.
 

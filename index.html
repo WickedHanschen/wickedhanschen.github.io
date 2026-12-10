@@ -169,7 +169,8 @@
     border: 1px dashed var(--line); background: rgba(255,255,255,.015);
   }
   .about h2 { margin: 0 0 .8rem; font: 800 1.6rem/1.2 var(--display); color: var(--gold-2); }
-  .about p { margin: 0 0 1rem; color: var(--muted); }
+  .about p { margin: 0 0 1rem; color: var(--muted); text-wrap: balance; }
+  .hero p.lead, .tagline, .project p.desc, ul.features li { text-wrap: pretty; }
   .about .ai-note { margin: 0 0 1rem; padding: 1rem 1.1rem; border-radius: 12px; border: 1px solid rgba(217,119,87,.35); background: rgba(217,119,87,.08); }
   .about .ai-note img { display: block; margin: 0 auto .6rem; }
   .about .ai-note p { margin: 0; color: var(--ink); font-size: 1rem; }
@@ -233,7 +234,7 @@
       <span class="chip"><b>1</b> desktop app</span>
       <span class="chip"><b>MIT</b> licensed</span>
       <span class="chip"><b>0</b> dependencies</span>
-      <a class="chip" href="#about" style="text-decoration:none"><b>100%</b> vibecoded with Claude</a>
+      <a class="chip" href="#about" style="text-decoration:none">Vibecoded with <b>Claude</b></a>
     </div>
   </div>
 </header>
@@ -364,7 +365,7 @@
     </div>
     <div class="ai-note">
       <img src="https://img.shields.io/badge/vibecoded-claude-orange?logo=claude&amp;logoColor=orange" width="122" height="20" alt="Vibecoded with Claude">
-      <p><b>Proudly vibecoded.</b> Everything here, this site included, was coded by <a href="https://claude.ai">Claude</a>, Anthropic's AI, from my ideas and prompts. I decide what gets built, test it in game and keep it running. Claude writes the code.</p>
+      <p><b>Vibecoded with Claude.</b> The code for these projects, and for this site, was written by <a href="https://claude.ai">Claude</a>, Anthropic's AI, following my ideas and directions. I choose what to build, test everything in game and take care of maintenance.</p>
     </div>
     <p>Found a bug or have an idea? Open an issue on the project's GitHub page. Pull requests are welcome too.</p>
     <a class="btn" href="https://github.com/WickedHanschen"><svg aria-hidden="true"><use href="#i-gh"/></svg>github.com/WickedHanschen</a>
