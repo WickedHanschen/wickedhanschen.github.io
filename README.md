@@ -14,6 +14,8 @@ A single static `index.html`, no build step. Served by GitHub Pages from the `ma
 
 Vibecoded with Claude: the code for this site and for the projects it presents was written by [Claude](https://claude.ai), Anthropic's AI, following my ideas and directions.
 
+Fonts in `fonts/` (Cinzel, EB Garamond, Inter) are self-hosted under the SIL Open Font License 1.1; see the `OFL-*.txt` files.
+
 Banners and screenshots in `assets/` come from the project repositories and are covered by their MIT licenses.
 
 <sub>Unofficial fan projects, not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</sub>
