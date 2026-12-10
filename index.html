@@ -40,18 +40,6 @@
     font: 400 1.1rem/1.6 var(--serif);
     -webkit-font-smoothing: antialiased;
   }
-  /* starfield */
-  body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
-    background-image:
-      radial-gradient(1.5px 1.5px at 12% 18%, #f6d98a 50%, transparent 51%),
-      radial-gradient(1px 1px at 72% 12%, #fff 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 88% 46%, #f6d98a 50%, transparent 51%),
-      radial-gradient(1px 1px at 34% 62%, #fff 50%, transparent 51%),
-      radial-gradient(1px 1px at 56% 84%, #f6d98a 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 6% 88%, #fff 50%, transparent 51%),
-      radial-gradient(1px 1px at 92% 92%, #f6d98a 50%, transparent 51%);
-  }
   main, header, footer, nav { position: relative; z-index: 1; }
   a { color: var(--gold-2); text-decoration-color: rgba(246,217,138,.4); text-underline-offset: 3px; }
   a:hover { color: #fff; }
