@@ -10,7 +10,9 @@ The home page for my World of Warcraft roleplay projects: **https://wickedhansch
 
 A single static `index.html`, no build step. Served by GitHub Pages from the `main` branch.
 
-This site and the projects it presents were built with the help of [Claude](https://claude.ai), Anthropic's AI assistant.
+<img alt="Vibecoded" src="https://img.shields.io/badge/vibecoded-claude-orange?logo=claude&logoColor=orange">
+
+Proudly vibecoded: this site and every project it presents were coded by [Claude](https://claude.ai), Anthropic's AI, from my ideas and prompts.
 
 Banners and screenshots in `assets/` come from the project repositories and are covered by their MIT licenses.
 
