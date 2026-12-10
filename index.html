@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WickedHanschen · Tools for roleplayers in Azeroth</title>
-<meta name="description" content="Free, open-source World of Warcraft add-ons and tools for roleplayers: Thespian, Azeroth Signature and TRP3 Editor.">
+<meta name="description" content="Free, open-source World of Warcraft add-ons and tools for roleplayers: Thespian, Azeroth Signature, Thank-o-Matic and TRP3 Editor.">
 <meta property="og:title" content="WickedHanschen · Tools for roleplayers in Azeroth">
 <meta property="og:description" content="Free, open-source World of Warcraft add-ons and tools for roleplayers.">
 <meta property="og:image" content="https://wickedhanschen.github.io/assets/thespian-banner.png">
@@ -121,6 +121,11 @@
   .project.trp3 { --tint: 110, 30, 28; }
   .project.thespian { --tint: 76, 40, 120; }
   .project.azsig { --tint: 28, 58, 96; }
+  .project.tom { --tint: 22, 84, 88; }
+  .chatlog { border-radius: 12px; border: 1px solid rgba(232,185,74,.22); background: rgba(0,0,0,.55); box-shadow: 0 16px 40px rgba(0,0,0,.5); padding: 1rem 1.1rem; font: 500 .92rem/1.5 var(--sans); color: #ff8040; }
+  .chatlog p { margin: 0 0 .45rem; }
+  .chatlog p:last-child { margin-bottom: 0; }
+  .chatlog .sys { color: #8fb8c9; font-weight: 400; font-style: italic; }
   .project .banner { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 400; border-bottom: 1px solid var(--line); }
   .project .body { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(1.5rem, 4vw, 3rem); padding: clamp(1.5rem, 4vw, 2.75rem); }
   @media (max-width: 860px) { .project .body { grid-template-columns: 1fr; } }
@@ -196,6 +201,7 @@
     <ul>
       <li><a href="#thespian">Thespian</a></li>
       <li><a href="#azeroth-signature">Azeroth Signature</a></li>
+      <li><a href="#thank-o-matic">Thank-o-Matic</a></li>
       <li><a href="#trp3-editor">TRP3 Editor</a></li>
       <li class="opt"><a href="https://github.com/WickedHanschen">GitHub</a></li>
     </ul>
@@ -224,8 +230,8 @@
       <a class="btn" href="https://github.com/WickedHanschen"><svg aria-hidden="true"><use href="#i-gh"/></svg>Follow on GitHub</a>
     </div>
     <div class="stats" aria-label="At a glance">
-      <span class="chip"><b>3</b> projects</span>
-      <span class="chip"><b>2</b> in-game add-ons</span>
+      <span class="chip"><b>4</b> projects</span>
+      <span class="chip"><b>3</b> in-game add-ons</span>
       <span class="chip"><b>1</b> desktop app</span>
       <span class="chip"><b>MIT</b> licensed</span>
       <span class="chip"><b>0</b> dependencies</span>
@@ -312,6 +318,46 @@
       </div>
     </article>
 
+    <!-- THANK-O-MATIC -->
+    <article class="project tom" id="thank-o-matic">
+      <img class="banner" src="assets/thankomatic-banner.png" width="1280" height="400" alt="Thank-o-Matic: a marvel of gnomish engineering">
+      <div class="body">
+        <div>
+          <div class="kind">In-game add-on · Lua</div>
+          <h2>Thank-o-Matic</h2>
+          <p class="tagline">A marvel of gnomish engineering.</p>
+          <p class="desc">Notices when another player buffs you and thanks them with a random, good-humoured emote that names them and the buff they cast. A Fortitude from a passing priest, a Mark of the Wild from a stranger in Ironforge: everyone gets their thank-you, and nobody gets spammed.</p>
+          <ul class="features">
+            <li><b>50 thank-you emotes,</b> picked at random and never the same one twice in a row.</li>
+            <li><b>Only real buffs:</b> heals, shields, procs, auras and shouts are ignored.</li>
+            <li><b>Never spams:</b> each player is thanked at most once a minute, strangers included, no target needed.</li>
+            <li><b>You stay in charge:</b> thank-yous go out with your next key press, and one click on the minimap gizmo switches it off.</li>
+          </ul>
+          <div class="meta">
+            <span class="chip">Forever 1.60</span>
+            <span class="chip">v3.0.0</span>
+          </div>
+          <div class="links">
+            <a class="btn primary" href="https://www.curseforge.com/wow/addons/thank-o-matic"><svg aria-hidden="true"><use href="#i-dl"/></svg>Get it on CurseForge</a>
+            <a class="btn" href="https://github.com/WickedHanschen/ThankOMatic"><svg aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure>
+            <div class="chatlog" role="img" aria-label="Example thank-you emotes in the chat window">
+              <p><span class="sys">Elara casts Power Word: Fortitude on you.</span></p>
+              <p>Hanschen tips their hat to Elara for the Power Word: Fortitude. Much obliged!</p>
+              <p><span class="sys">Thorn casts Mark of the Wild on you.</span></p>
+              <p>Hanschen is now 37% more awesome thanks to Thorn's Mark of the Wild.</p>
+              <p><span class="sys">Brann casts Arcane Intellect on you.</span></p>
+              <p>Hanschen will defend Brann to the death. Or at least until the next corpse run.</p>
+            </div>
+            <figcaption>A few of the 50 lines, as they appear in chat</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
     <!-- TRP3 EDITOR -->
     <article class="project trp3" id="trp3-editor">
       <img class="banner" src="assets/trp3-banner.png" width="1280" height="400" alt="TRP3 Editor: edit your Total RP 3 profiles outside the game, safely">
@@ -372,6 +418,7 @@
     <ul class="foot-links" aria-label="Footer">
       <li><a href="#thespian">Thespian</a></li>
       <li><a href="#azeroth-signature">Azeroth Signature</a></li>
+      <li><a href="#thank-o-matic">Thank-o-Matic</a></li>
       <li><a href="#trp3-editor">TRP3 Editor</a></li>
       <li><a href="https://github.com/WickedHanschen">GitHub</a></li>
       <li><a href="privacy.html">Privacy</a></li>
