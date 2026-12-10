@@ -10,7 +10,6 @@
 <p align="center">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-gold">
   <img alt="GitHub Pages" src="https://img.shields.io/badge/hosted%20on-GitHub%20Pages-blue">
-  <img alt="No build step" src="https://img.shields.io/badge/build%20step-none-success">
   <img alt="Vibecoded" src="https://img.shields.io/badge/vibecoded-claude-orange?logo=claude&logoColor=orange">
 </p>
 
