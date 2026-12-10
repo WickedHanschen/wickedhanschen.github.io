@@ -56,23 +56,6 @@ No cookies, no forms, no analytics beyond a simple visit counter. Fonts and imag
 | `favicon.svg` | The site icon |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
-## Updating the site
-
-There is no build step: edit the files and push to `main`. GitHub Pages publishes the change in a minute or so.
-
-- **New release of a project**: update the version chip (`v1.0.1`, …) and, if needed, the supported game versions in that project's card in `index.html`.
-- **New screenshots**: replace the file in `assets/` and keep its `width` and `height` attributes in sync.
-- **New project**: copy one of the `<article class="project">` blocks, give it its own `id` and tint, and add it to the top bar and the footer links.
-- **New external service**: list it in `privacy.html` and in the table above.
-
-To preview locally, serve the folder with any static server, for example:
-
-```powershell
-py -m http.server 8000
-```
-
-then open `http://localhost:8000`.
-
 ## Credits & License
 
 - The code of this site, and of the projects it presents, was written by [Claude](https://claude.ai), Anthropic's AI, following my ideas and directions.
