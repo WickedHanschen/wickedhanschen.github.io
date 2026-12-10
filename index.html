@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WickedHanschen · Tools for roleplayers in Azeroth</title>
+<meta name="description" content="Free, open-source World of Warcraft add-ons and tools for roleplayers: Thespian, Azeroth Signature and TRP3 Editor.">
+<meta property="og:title" content="WickedHanschen · Tools for roleplayers in Azeroth">
+<meta property="og:description" content="Free, open-source World of Warcraft add-ons and tools for roleplayers.">
+<meta property="og:image" content="https://wickedhanschen.github.io/assets/thespian-banner.png">
+<meta name="theme-color" content="#120e0b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0c0a;
+    --bg-2: #17120e;
+    --ink: #efe6d6;
+    --muted: #b6a891;
+    --gold: #e8b94a;
+    --gold-2: #f6d98a;
+    --gold-dim: #8a6a2a;
+    --line: rgba(232, 185, 74, .28);
+    --radius: 18px;
+    --serif: "EB Garamond", Georgia, serif;
+    --display: "Cinzel", "Trajan Pro", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(232,185,74,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(120,60,160,.10), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    font: 400 1.1rem/1.6 var(--serif);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* starfield */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, #f6d98a 50%, transparent 51%),
+      radial-gradient(1px 1px at 72% 12%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 88% 46%, #f6d98a 50%, transparent 51%),
+      radial-gradient(1px 1px at 34% 62%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 56% 84%, #f6d98a 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 6% 88%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 92% 92%, #f6d98a 50%, transparent 51%);
+  }
+  main, header, footer, nav { position: relative; z-index: 1; }
+  a { color: var(--gold-2); text-decoration-color: rgba(246,217,138,.4); text-underline-offset: 3px; }
+  a:hover { color: #fff; }
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0;
+    backdrop-filter: blur(10px);
+    background: rgba(15,12,10,.72);
+    border-bottom: 1px solid rgba(232,185,74,.14);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
+  .brand { display: flex; align-items: center; gap: .6rem; font: 800 1rem/1 var(--display); letter-spacing: .08em; color: var(--gold); text-decoration: none; }
+  .brand svg { width: 28px; height: 28px; }
+  nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; font: 500 .9rem/1 var(--sans); }
+  nav ul a { color: var(--muted); text-decoration: none; }
+  nav ul a:hover { color: var(--gold-2); }
+  @media (max-width: 640px) { nav ul li.opt { display: none; } }
+
+  /* hero */
+  .hero { padding: clamp(4rem, 10vw, 7.5rem) 0 clamp(3rem, 7vw, 5rem); text-align: center; }
+  .eyebrow { font: 600 .78rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+  .hero h1 {
+    margin: 1.1rem auto .9rem; max-width: 16ch;
+    font: 800 clamp(2.3rem, 6.2vw, 4.4rem)/1.08 var(--display);
+    letter-spacing: .02em;
+    background: linear-gradient(180deg, #fbe7b0 0%, #e8b94a 55%, #b88524 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 2px 30px rgba(232,185,74,.12);
+  }
+  .hero p.lead { margin: 0 auto; max-width: 40rem; font-size: clamp(1.15rem, 2.2vw, 1.35rem); color: var(--muted); }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2.2rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .8rem 1.3rem; border-radius: 10px;
+    font: 600 .95rem/1 var(--sans); text-decoration: none;
+    border: 1px solid var(--gold-dim); color: var(--gold-2);
+    background: rgba(232,185,74,.06);
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--gold); background: rgba(232,185,74,.12); color: #fff; }
+  .btn.primary {
+    color: #2a1a05; border-color: #f2cd6a;
+    background: linear-gradient(180deg, #f6d98a, #e0a93a);
+    box-shadow: 0 6px 24px rgba(232,185,74,.25);
+  }
+  .btn.primary:hover { color: #1a1003; background: linear-gradient(180deg, #fbe5a6, #e8b94a); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+
+  .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 2.6rem; }
+  .chip {
+    font: 500 .8rem/1 var(--sans); color: var(--muted);
+    padding: .5rem .8rem; border-radius: 999px;
+    border: 1px solid rgba(232,185,74,.18); background: rgba(255,255,255,.02);
+  }
+  .chip b { color: var(--gold-2); font-weight: 600; }
+
+  /* divider */
+  .rule { display: flex; align-items: center; gap: 1rem; color: var(--gold); margin: 0 auto 3rem; max-width: 560px; }
+  .rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+  .rule span { font: 600 .8rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
+
+  /* projects */
+  .projects { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: 4rem; }
+  .project {
+    --tint: 120, 40, 30;
+    position: relative;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(var(--tint), .30), rgba(var(--tint), .08) 40%, rgba(15,12,10,.6)),
+      var(--bg-2);
+    box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+    overflow: hidden;
+    scroll-margin-top: 84px;
+  }
+  .project.trp3 { --tint: 110, 30, 28; }
+  .project.thespian { --tint: 76, 40, 120; }
+  .project.azsig { --tint: 28, 58, 96; }
+  .project .banner { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 400; border-bottom: 1px solid var(--line); }
+  .project .body { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(1.5rem, 4vw, 3rem); padding: clamp(1.5rem, 4vw, 2.75rem); }
+  @media (max-width: 860px) { .project .body { grid-template-columns: 1fr; } }
+  .kind { font: 600 .74rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+  .project h2 { margin: .7rem 0 .2rem; font: 800 clamp(1.7rem, 3.4vw, 2.3rem)/1.15 var(--display); color: var(--gold-2); letter-spacing: .02em; }
+  .tagline { margin: 0 0 1rem; font-style: italic; color: var(--muted); font-size: 1.2rem; }
+  .project p.desc { margin: 0 0 1.3rem; }
+  .project code { font: 500 .88em/1 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--gold-2); background: rgba(232,185,74,.08); padding: .15em .4em; border-radius: 5px; }
+  ul.features { list-style: none; padding: 0; margin: 0 0 1.6rem; display: grid; gap: .65rem; }
+  ul.features li { position: relative; padding-left: 1.6rem; }
+  ul.features li::before { content: "✦"; position: absolute; left: 0; top: .05em; color: var(--gold); font-size: .9em; }
+  ul.features b { color: var(--ink); font-weight: 600; }
+  .meta { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.6rem; }
+  .meta .chip { font-size: .76rem; padding: .42rem .7rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+  .gallery { display: grid; gap: 1rem; align-content: start; }
+  .gallery.two { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 520px) { .gallery.two { grid-template-columns: 1fr; } }
+  figure { margin: 0; }
+  .shot {
+    display: block; width: 100%; height: auto; border-radius: 12px;
+    border: 1px solid rgba(232,185,74,.22);
+    box-shadow: 0 16px 40px rgba(0,0,0,.5);
+    background: #000; cursor: zoom-in;
+    transition: transform .2s ease;
+  }
+  .shot:hover { transform: scale(1.015); }
+  figcaption { margin-top: .5rem; font: 400 .8rem/1.4 var(--sans); color: var(--muted); text-align: center; }
+
+  /* about */
+  .about {
+    margin: 1rem auto 5rem; max-width: 780px; text-align: center;
+    padding: clamp(2rem, 5vw, 3rem); border-radius: var(--radius);
+    border: 1px dashed var(--line); background: rgba(255,255,255,.015);
+  }
+  .about h2 { margin: 0 0 .8rem; font: 800 1.6rem/1.2 var(--display); color: var(--gold-2); }
+  .about p { margin: 0 0 1rem; color: var(--muted); }
+  .about .principles { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.4rem 0 1.6rem; }
+
+  footer { border-top: 1px solid rgba(232,185,74,.14); padding: 2rem 0 2.6rem; color: var(--muted); font: 400 .82rem/1.6 var(--sans); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  footer small { display: block; max-width: 640px; opacity: .8; }
+
+  /* lightbox */
+  dialog.lightbox { padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 92vh; }
+  dialog.lightbox::backdrop { background: rgba(5,4,3,.88); backdrop-filter: blur(4px); }
+  dialog.lightbox img { display: block; max-width: 94vw; max-height: 92vh; border-radius: 12px; border: 1px solid var(--line); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="WickedHanschen, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#sigil"/></svg>
+      WICKEDHANSCHEN
+    </a>
+    <ul>
+      <li><a href="#thespian">Thespian</a></li>
+      <li><a href="#azeroth-signature">Azeroth Signature</a></li>
+      <li><a href="#trp3-editor">TRP3 Editor</a></li>
+      <li class="opt"><a href="https://github.com/WickedHanschen">GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7b0"/><stop offset="1" stop-color="#c98f25"/></linearGradient>
+    <symbol id="sigil" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="14.5" fill="none" stroke="url(#g)" stroke-width="2"/>
+      <path d="M16 5.5 L18.6 13.4 L26.5 16 L18.6 18.6 L16 26.5 L13.4 18.6 L5.5 16 L13.4 13.4 Z" fill="url(#g)"/>
+    </symbol>
+    <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></symbol>
+  </defs>
+</svg>
+
+<header id="top" class="hero">
+  <div class="wrap">
+    <div class="eyebrow">World of Warcraft · Roleplay tools</div>
+    <h1>Small tools for the stories you tell in Azeroth</h1>
+    <p class="lead">Free, open-source add-ons and apps for roleplayers. Each one does a single job, stays out of your way and never acts without you.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See the projects</a>
+      <a class="btn" href="https://github.com/WickedHanschen"><svg aria-hidden="true"><use href="#i-gh"/></svg>Follow on GitHub</a>
+    </div>
+    <div class="stats" aria-label="At a glance">
+      <span class="chip"><b>3</b> projects</span>
+      <span class="chip"><b>2</b> in-game add-ons</span>
+      <span class="chip"><b>1</b> desktop app</span>
+      <span class="chip"><b>MIT</b> licensed</span>
+      <span class="chip"><b>0</b> dependencies</span>
+    </div>
+  </div>
+</header>
+
+<main id="projects" class="wrap">
+  <div class="rule"><span>The projects</span></div>
+
+  <div class="projects">
+
+    <!-- THESPIAN -->
+    <article class="project thespian" id="thespian">
+      <img class="banner" src="assets/thespian-banner.png" width="1280" height="400" alt="Thespian: the emote soundboard for your roleplay">
+      <div class="body">
+        <div>
+          <div class="kind">In-game add-on · Lua</div>
+          <h2>Thespian</h2>
+          <p class="tagline">The emote soundboard for your roleplay.</p>
+          <p class="desc">Turns your favourite lines and emotes into big, clickable buttons. Instead of retyping <code>/me strokes their chin thoughtfully.</code> for the hundredth time, you click once and get on with the scene.</p>
+          <ul class="features">
+            <li><b>70+ ready-made emotes</b> across Greetings, Gestures, Emotions, Actions and Speech.</li>
+            <li><b>Your own buttons</b> in seconds: /me, say, yell, party or a standard emote, with a live preview.</li>
+            <li><b>Target-aware:</b> write <code>%t</code> and it becomes your target's name.</li>
+            <li><b>Looks like it belongs in WoW,</b> and never sends anything unless you click.</li>
+          </ul>
+          <div class="meta">
+            <span class="chip">Retail 12.1</span>
+            <span class="chip">Forever 1.60</span>
+            <span class="chip">Classic Era · TBC · MoP Classic</span>
+            <span class="chip">v1.0.1</span>
+          </div>
+          <div class="links">
+            <a class="btn primary" href="https://www.curseforge.com/wow/addons/thespian"><svg aria-hidden="true"><use href="#i-dl"/></svg>Get it on CurseForge</a>
+            <a class="btn" href="https://github.com/WickedHanschen/Thespian"><svg aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure>
+            <img class="shot" src="assets/thespian-soundboard.png" width="550" height="486" loading="lazy" alt="The Thespian soundboard window with tabs and emote buttons">
+            <figcaption>The soundboard</figcaption>
+          </figure>
+          <figure>
+            <img class="shot" src="assets/thespian-options.png" width="811" height="712" loading="lazy" alt="Thespian options panel">
+            <figcaption>Options</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- AZEROTH SIGNATURE -->
+    <article class="project azsig" id="azeroth-signature">
+      <img class="banner" src="assets/azsig-banner.png" width="1280" height="400" alt="Azeroth Signature: your signature in Azeroth">
+      <div class="body">
+        <div>
+          <div class="kind">In-game add-on · Lua</div>
+          <h2>Azeroth Signature</h2>
+          <p class="tagline">Your signature in Azeroth.</p>
+          <p class="desc">Adds a prefix of your choice to the chat messages you send, so everyone knows who's talking: <code>&lt;MyMain&gt;</code> on your alt, <code>(( OOC ))</code> for out-of-character chatter, or anything up to 100 characters.</p>
+          <ul class="features">
+            <li><b>Set it and forget it:</b> type as usual, the signature is added when you press Enter.</li>
+            <li><b>Per-channel control:</b> Say, Yell, Party, Raid, Guild, Whisper, custom channels…</li>
+            <li><b>Exclude characters</b> that should stay unsigned.</li>
+            <li><b>Smart rules:</b> never touches slash commands, never signs twice, stays quiet in combat.</li>
+          </ul>
+          <div class="meta">
+            <span class="chip">Retail 12.x</span>
+            <span class="chip">Forever</span>
+            <span class="chip">v1.2.2</span>
+          </div>
+          <div class="links">
+            <a class="btn primary" href="https://www.curseforge.com/wow/addons/azeroth-signature"><svg aria-hidden="true"><use href="#i-dl"/></svg>Get it on CurseForge</a>
+            <a class="btn" href="https://github.com/WickedHanschen/AzerothSignature"><svg aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure>
+            <img class="shot" src="assets/azsig-options.png" width="800" height="715" loading="lazy" alt="Azeroth Signature options panel with live preview and channel checkboxes">
+            <figcaption>One settings panel, with a live preview</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- TRP3 EDITOR -->
+    <article class="project trp3" id="trp3-editor">
+      <img class="banner" src="assets/trp3-banner.png" width="1280" height="400" alt="TRP3 Editor: edit your Total RP 3 profiles outside the game, safely">
+      <div class="body">
+        <div>
+          <div class="kind">Windows app · C#</div>
+          <h2>TRP3 Editor</h2>
+          <p class="tagline">Edit your Total RP 3 profiles outside the game, safely.</p>
+          <p class="desc">Write your character, not a wall of text in a tiny window. A portable editor for <a href="https://www.curseforge.com/wow/addons/total-rp-3">Total RP 3</a> profiles, with a live preview of how the text will look in game. When you log back in, your profiles are there, and nothing else in the file has changed.</p>
+          <ul class="features">
+            <li><b>Room to write:</b> long descriptions, histories and glances in a real editor.</li>
+            <li><b>Every profile in one place:</b> characters and companions, for every game version and account.</li>
+            <li><b>Safe by design:</b> won't save while the game runs, backs up before every save, rewrites only what you changed.</li>
+            <li><b>Portable and private:</b> one <code>.exe</code>, nothing to install, your profiles never leave your PC.</li>
+          </ul>
+          <div class="meta">
+            <span class="chip">Windows 10 · 11</span>
+            <span class="chip">.NET Framework 4.8</span>
+            <span class="chip">Retail · Forever · Classic</span>
+            <span class="chip">v1.0</span>
+          </div>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/WickedHanschen/trp3-editor/releases/latest"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download for Windows</a>
+            <a class="btn" href="https://github.com/WickedHanschen/trp3-editor"><svg aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure>
+            <img class="shot" src="assets/trp3-shot.png" width="1264" height="781" loading="lazy" alt="The About tab of TRP3 Editor, with the text on the left and a live preview on the right">
+            <figcaption>The About tab, with live in-game preview</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <section class="about" id="about">
+    <h2>Made for people who play their characters</h2>
+    <p>These projects started as tools for my own roleplay and grew into something worth sharing. They are free, open source and built with care for the people who write their characters as carefully as they play them.</p>
+    <div class="principles">
+      <span class="chip">Never acts on its own</span>
+      <span class="chip">No dependencies</span>
+      <span class="chip">Your data stays local</span>
+      <span class="chip">Feels native to WoW</span>
+    </div>
+    <p>Found a bug or have an idea? Open an issue on the project's GitHub page. Pull requests are welcome too.</p>
+    <a class="btn" href="https://github.com/WickedHanschen"><svg aria-hidden="true"><use href="#i-gh"/></svg>github.com/WickedHanschen</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="y">2026</span> WickedHanschen · All projects released under the MIT License.</div>
+    <small>Unofficial fan projects, not affiliated with or endorsed by Blizzard Entertainment or the authors of Total RP 3. World of Warcraft is a trademark of Blizzard Entertainment, Inc.</small>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <img alt="">
+</dialog>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.shot').forEach(img => img.addEventListener('click', () => {
+    lbImg.src = img.src; lbImg.alt = img.alt; lb.showModal();
+  }));
+  lb.addEventListener('click', () => lb.close());
+</script>
+</body>
+</html>
