@@ -59,9 +59,10 @@
 
   /* nav */
   nav {
-    position: sticky; top: 0;
-    backdrop-filter: blur(10px);
-    background: rgba(15,12,10,.72);
+    position: sticky; top: 0; z-index: 100;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    background: rgba(15,12,10,.86);
     border-bottom: 1px solid rgba(232,185,74,.14);
   }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
