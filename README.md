@@ -1,4 +1,4 @@
-<h1 align="center">wickedHanschen.github.io</h1>
+<h1 align="center">wickedhanschen.github.io</h1>
 <h3 align="center">Small tools for the stories you tell in Azeroth.</h3>
 
 <p align="center">
