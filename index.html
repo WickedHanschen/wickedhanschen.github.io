@@ -98,6 +98,9 @@
     border: 1px solid rgba(232,185,74,.18); background: rgba(255,255,255,.02);
   }
   .chip b { color: var(--gold-2); font-weight: 600; }
+  .chip.game { display: inline-flex; align-items: center; gap: .4rem; }
+  .meta .chip.game { padding-left: .35rem; }
+  .chip.game img { width: 1.5em; height: 1.5em; margin: -.3em 0; }
 
   /* divider */
   .rule { display: flex; align-items: center; gap: 1rem; color: var(--gold); margin: 0 auto 3rem; max-width: 560px; }
@@ -261,8 +264,8 @@
             <li><b>Looks like it belongs in WoW,</b> and never sends anything unless you click.</li>
           </ul>
           <div class="meta">
-            <span class="chip">Retail 12.1</span>
-            <span class="chip">Forever 1.60</span>
+            <span class="chip game"><img src="assets/retail.png" width="18" height="18" alt=""> Retail 12.1</span>
+            <span class="chip game"><img src="assets/forever.png" width="18" height="18" alt=""> Forever 1.60</span>
             <span class="chip">Classic Era · TBC · MoP Classic</span>
             <span class="chip">v1.0.1</span>
           </div>
@@ -301,8 +304,8 @@
             <li><b>Smart rules:</b> never touches slash commands, never signs twice, stays quiet in combat.</li>
           </ul>
           <div class="meta">
-            <span class="chip">Retail 12.x</span>
-            <span class="chip">Forever</span>
+            <span class="chip game"><img src="assets/retail.png" width="18" height="18" alt=""> Retail 12.x</span>
+            <span class="chip game"><img src="assets/forever.png" width="18" height="18" alt=""> Forever 1.60</span>
             <span class="chip">v1.3.0</span>
           </div>
           <div class="links">
@@ -335,7 +338,7 @@
             <li><b>You stay in charge:</b> thank-yous go out with your next key press, and one click on the minimap gizmo switches it off.</li>
           </ul>
           <div class="meta">
-            <span class="chip">Forever 1.60</span>
+            <span class="chip game"><img src="assets/forever.png" width="18" height="18" alt=""> Forever 1.60</span>
             <span class="chip">v3.0.0</span>
           </div>
           <div class="links">
@@ -377,7 +380,9 @@
           <div class="meta">
             <span class="chip">Windows 10 · 11</span>
             <span class="chip">.NET Framework 4.8</span>
-            <span class="chip">Retail · Forever · Classic</span>
+            <span class="chip game"><img src="assets/retail.png" width="18" height="18" alt=""> Retail</span>
+            <span class="chip game"><img src="assets/forever.png" width="18" height="18" alt=""> Forever</span>
+            <span class="chip">Classic</span>
             <span class="chip">v1.0</span>
           </div>
           <div class="links">
