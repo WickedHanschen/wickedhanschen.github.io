@@ -177,11 +177,16 @@
   .about .ai-note b { color: #e8a07f; }
   .about .principles { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.4rem 0 1.6rem; }
 
-  footer { border-top: 1px solid rgba(232,185,74,.14); padding: 2rem 0 2.6rem; color: var(--muted); font: 400 .82rem/1.6 var(--sans); }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-  footer .counter { margin-top: .7rem; }
-  footer .counter img { display: block; border-radius: 4px; }
-  footer small { display: block; max-width: 640px; opacity: .8; }
+  footer { border-top: 1px solid rgba(232,185,74,.14); padding: 2.6rem 0 2.8rem; color: var(--muted); font: 400 .82rem/1.6 var(--sans); text-align: center; }
+  footer .wrap { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+  footer .foot-brand { display: flex; align-items: center; gap: .55rem; font: 800 .9rem/1 var(--display); letter-spacing: .08em; color: var(--gold); }
+  footer .foot-brand svg { width: 22px; height: 22px; }
+  footer .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.4rem; list-style: none; margin: 0; padding: 0; font-weight: 500; }
+  footer .foot-links a { color: var(--muted); text-decoration: none; }
+  footer .foot-links a:hover { color: var(--gold-2); }
+  footer .counter { display: block; height: 20px; border-radius: 4px; }
+  footer .legal { max-width: 640px; margin: 0; font-size: .76rem; opacity: .75; text-wrap: balance; }
+  footer .copy { margin: 0; font-size: .78rem; }
 
   /* lightbox */
   dialog.lightbox { padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 92vh; }
@@ -376,11 +381,17 @@
 
 <footer>
   <div class="wrap">
-    <div>
-      © <span id="y">2026</span> WickedHanschen · All projects released under the MIT License · <a href="privacy.html">Privacy</a>
-      <div class="counter"><img src="https://hits.sh/wickedhanschen.github.io.svg?style=flat-square&amp;label=visits&amp;color=b88524&amp;labelColor=2a1f14" height="20" alt="Visit counter"></div>
-    </div>
-    <small>Unofficial fan projects, not affiliated with or endorsed by Blizzard Entertainment or the authors of Total RP 3. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Vibecoded with Claude by Anthropic; this site is not affiliated with or endorsed by Anthropic.</small>
+    <div class="foot-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#sigil"/></svg>WICKEDHANSCHEN</div>
+    <ul class="foot-links" aria-label="Footer">
+      <li><a href="#thespian">Thespian</a></li>
+      <li><a href="#azeroth-signature">Azeroth Signature</a></li>
+      <li><a href="#trp3-editor">TRP3 Editor</a></li>
+      <li><a href="https://github.com/WickedHanschen">GitHub</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+    <img class="counter" src="https://hits.sh/wickedhanschen.github.io.svg?style=flat-square&amp;label=visits&amp;color=b88524&amp;labelColor=2a1f14" height="20" alt="Visit counter">
+    <p class="legal">Unofficial fan projects, not affiliated with or endorsed by Blizzard Entertainment or the authors of Total RP&nbsp;3. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Vibecoded with Claude; this site is not affiliated with or endorsed by Anthropic.</p>
+    <p class="copy">© <span id="y">2026</span> WickedHanschen · Projects released under the MIT License</p>
   </div>
 </footer>
 
