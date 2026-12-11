@@ -24,7 +24,7 @@ The home page for my World of Warcraft roleplay projects. One page, one place to
 | [Thespian](https://github.com/WickedHanschen/Thespian) | The emote soundboard for your roleplay (add-on) | [CurseForge](https://www.curseforge.com/wow/addons/thespian) |
 | [Azeroth Signature](https://github.com/WickedHanschen/AzerothSignature) | Adds a custom signature to your chat messages (add-on) | [CurseForge](https://www.curseforge.com/wow/addons/azeroth-signature) |
 | [Thank-o-Matic](https://github.com/WickedHanschen/ThankOMatic) | Thanks the players who buff you with a random emote (add-on) | [CurseForge](https://www.curseforge.com/wow/addons/thank-o-matic) |
-| [TRP3 Editor](https://github.com/WickedHanschen/trp3-editor) | Edit your Total RP 3 profiles outside the game, safely (Windows app) | [GitHub Releases](https://github.com/WickedHanschen/trp3-editor/releases/latest) |
+| [TRP3 Editor](https://github.com/WickedHanschen/trp3-editor) | Edit your Total RP 3 profiles outside the game, safely (app for Windows, macOS and Linux) | [GitHub Releases](https://github.com/WickedHanschen/trp3-editor/releases/latest) |
 
 ## What's on the site
 
