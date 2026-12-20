@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WickedHanschen · Tools for roleplayers in Azeroth</title>
-<meta name="description" content="Free, open-source World of Warcraft add-ons and tools for roleplayers: Thespian, Azeroth Signature, Thank-o-Matic and TRP3 Editor.">
+<meta name="description" content="Free, open-source World of Warcraft add-ons and tools for roleplayers: Thespian, Azeroth Signature, Thank-o-Matic, TRP3 Editor and the Azeroth Compendium.">
 <meta property="og:title" content="WickedHanschen · Tools for roleplayers in Azeroth">
 <meta property="og:description" content="Free, open-source World of Warcraft add-ons and tools for roleplayers.">
 <meta property="og:image" content="https://wickedhanschen.github.io/assets/thespian-banner.png">
@@ -125,6 +125,7 @@
   .project.thespian { --tint: 76, 40, 120; }
   .project.azsig { --tint: 28, 58, 96; }
   .project.tom { --tint: 22, 84, 88; }
+  .project.compendium { --tint: 96, 66, 22; }
   .chatlog { border-radius: 12px; border: 1px solid rgba(232,185,74,.22); background: rgba(0,0,0,.55); box-shadow: 0 16px 40px rgba(0,0,0,.5); padding: 1rem 1.1rem; font: 500 .92rem/1.5 var(--sans); color: #ff8040; }
   .chatlog p { margin: 0 0 .45rem; }
   .chatlog p:last-child { margin-bottom: 0; }
@@ -206,6 +207,7 @@
       <li><a href="#azeroth-signature">Azeroth Signature</a></li>
       <li><a href="#thank-o-matic">Thank-o-Matic</a></li>
       <li><a href="#trp3-editor">TRP3 Editor</a></li>
+      <li><a href="#azeroth-compendium">Azeroth Compendium</a></li>
       <li class="opt"><a href="https://github.com/WickedHanschen">GitHub</a></li>
     </ul>
   </div>
@@ -233,9 +235,10 @@
       <a class="btn" href="https://github.com/WickedHanschen"><svg aria-hidden="true"><use href="#i-gh"/></svg>Follow on GitHub</a>
     </div>
     <div class="stats" aria-label="At a glance">
-      <span class="chip"><b>4</b> projects</span>
+      <span class="chip"><b>5</b> projects</span>
       <span class="chip"><b>3</b> in-game add-ons</span>
       <span class="chip"><b>1</b> desktop app</span>
+      <span class="chip"><b>1</b> lore website</span>
       <span class="chip"><b>MIT</b> licensed</span>
       <span class="chip"><b>0</b> dependencies</span>
       <a class="chip" href="#about" style="text-decoration:none">Vibecoded with <b>Claude</b></a>
@@ -401,10 +404,45 @@
       </div>
     </article>
 
+    <!-- AZEROTH COMPENDIUM -->
+    <article class="project compendium" id="azeroth-compendium">
+      <img class="banner" src="assets/compendium-banner.png" width="1280" height="400" alt="The Azeroth Compendium: a lore companion to the world of Warcraft">
+      <div class="body">
+        <div>
+          <div class="kind">Website · Lore companion</div>
+          <h2>The Azeroth Compendium</h2>
+          <p class="tagline">A lore companion to the world of Warcraft.</p>
+          <p class="desc">Places, peoples, powers and the people who shaped them, gathered volume by volume, one volume for each game and expansion. Handy when you need to know who someone was, where a place stood or what happened there before your character walks in. It keeps growing with new volumes and entries.</p>
+          <ul class="features">
+            <li><b>Volumes</b> that follow the story game by game, with the alternate timelines kept on their own branches.</li>
+            <li><b>A searchable codex</b> of places, factions, peoples, classes, professions, figures, artifacts and events, filtered by category or volume.</li>
+            <li><b>Every entry tells you where it happens,</b> paragraph by paragraph, and links to related entries and to Warcraft Wiki.</li>
+            <li><b>Maps and a timeline,</b> plus the dungeons, raids and delves tied to each event.</li>
+            <li><b>Works anywhere:</b> desktop, phone, and on iPhone it can sit on the home screen like an app.</li>
+          </ul>
+          <div class="meta">
+            <span class="chip">Website</span>
+            <span class="chip">Desktop</span>
+            <span class="chip">Mobile</span>
+            <span class="chip">Checked on Warcraft Wiki</span>
+          </div>
+          <div class="links">
+            <a class="btn primary" href="https://wickedhanschen.github.io/azerothcompendium/">Open the Compendium</a>
+            <a class="btn" href="https://github.com/WickedHanschen/azerothcompendium"><svg aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure>
+            <img class="shot" src="assets/compendium-map.png" width="840" height="975" loading="lazy" alt="The map of the Eastern Kingdoms in the Azeroth Compendium, with places to open">
+            <figcaption>One of the maps: every place opens its entry</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
   </div>
 
-  <section class="about" id="about">
-    <h2>Made for people who play their characters</h2>
+  <section class="about" id="about">    <h2>Made for people who play their characters</h2>
     <p>These projects started as tools for my own roleplay and grew into something worth sharing. They are free, open source and built with care for the people who write their characters as carefully as they play them.</p>
     <div class="principles">
       <span class="chip">You stay in control</span>
@@ -428,6 +466,7 @@
       <li><a href="#azeroth-signature">Azeroth Signature</a></li>
       <li><a href="#thank-o-matic">Thank-o-Matic</a></li>
       <li><a href="#trp3-editor">TRP3 Editor</a></li>
+      <li><a href="#azeroth-compendium">Azeroth Compendium</a></li>
       <li><a href="https://github.com/WickedHanschen">GitHub</a></li>
       <li><a href="privacy.html">Privacy</a></li>
     </ul>

@@ -25,6 +25,7 @@ The home page for my World of Warcraft roleplay projects. One page, one place to
 | [Azeroth Signature](https://github.com/WickedHanschen/AzerothSignature) | Adds a custom signature to your chat messages (add-on) | [CurseForge](https://www.curseforge.com/wow/addons/azeroth-signature) |
 | [Thank-o-Matic](https://github.com/WickedHanschen/ThankOMatic) | Thanks the players who buff you with a random emote (add-on) | [CurseForge](https://www.curseforge.com/wow/addons/thank-o-matic) |
 | [TRP3 Editor](https://github.com/WickedHanschen/trp3-editor) | Edit your Total RP 3 profiles outside the game, safely (app for Windows, macOS and Linux) | [GitHub Releases](https://github.com/WickedHanschen/trp3-editor/releases/latest) |
+| [The Azeroth Compendium](https://github.com/WickedHanschen/azerothcompendium) | A lore companion to the world of Warcraft, volume by volume (website) | [Open it](https://wickedhanschen.github.io/azerothcompendium/) |
 
 ## What's on the site
 
@@ -51,7 +52,7 @@ No cookies, no forms, no analytics beyond a simple visit counter. Fonts and imag
 |---|---|
 | `index.html` | The whole home page: markup, styles and a few lines of script |
 | `privacy.html` | The privacy page |
-| `assets/` | Project banners and screenshots, copied from each project's repository, plus the Retail, Forever and Classic logos used in the version chips |
+| `assets/` | Project banners and screenshots, copied from each project's repository (the Compendium's banner and map image were made for this page), plus the Retail, Forever and Classic logos used in the version chips |
 | `fonts/` | Self-hosted Cinzel, EB Garamond and Inter (`.woff2`, Latin subsets), `fonts.css` and their licenses |
 | `favicon.svg` | The site icon |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
