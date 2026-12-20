@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/site-banner.png" alt="WickedHanschen: small tools for the stories you tell in Azeroth" width="100%">
+</p>
+
 <h1 align="center">wickedhanschen.github.io</h1>
 <h3 align="center">Small tools for the stories you tell in Azeroth.</h3>
 
@@ -53,7 +57,7 @@ No cookies, no forms, no analytics beyond a simple visit counter. Fonts and imag
 |---|---|
 | `index.html` | The whole home page: markup, styles (phone layout included) and a few lines of script |
 | `privacy.html` | The privacy page |
-| `assets/` | Project banners and screenshots, copied from each project's repository (the Compendium's banner and its map image were made for this page), plus the Retail, Forever and Classic logos used in the version chips |
+| `assets/` | Project banners and screenshots, copied from each project's repository (the Compendium's banner and its map image were made for this page), the site's own banner (`site-banner.png`, also used as the link preview image), plus the Retail, Forever and Classic logos used in the version chips |
 | `fonts/` | Self-hosted Cinzel, EB Garamond and Inter (`.woff2`, Latin subsets), `fonts.css` and their licenses |
 | `favicon.svg` | The site icon |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
@@ -62,7 +66,7 @@ No cookies, no forms, no analytics beyond a simple visit counter. Fonts and imag
 
 - The code of this site, and of the projects it presents, was written by [Claude](https://claude.ai), Anthropic's AI, following my ideas and directions.
 - Fonts: [Cinzel](https://fonts.google.com/specimen/Cinzel), [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) and [Inter](https://fonts.google.com/specimen/Inter), under the SIL Open Font License 1.1 (see `fonts/OFL-*.txt`).
-- Banners and screenshots come from the project repositories and are covered by their MIT licenses. The Compendium's banner and map image were made for this site and are covered by its MIT License.
+- Banners and screenshots come from the project repositories and are covered by their MIT licenses. The site's banner and the Compendium's banner and map image were made for this site and are covered by its MIT License.
 - The Retail, Forever and Classic logos are World of Warcraft artwork by Blizzard Entertainment, used only to label the supported game versions.
 
 Released under the [MIT License](LICENSE).
