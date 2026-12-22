@@ -32,8 +32,8 @@ small{position:absolute;top:21px;right:15px;font-size:10px;color:var(--accent)}
 .shelf a:is(:hover,[aria-current]){border-color:var(--accent);color:var(--fg)}
 .shelf a[aria-current]{box-shadow:inset 0 -3px var(--accent)}
 .project{margin-top:24px;padding:clamp(20px,3vw,42px);border:1px solid var(--line);border-radius:12px;background:#161a29;outline:none}
-.banner{display:none}
-.body{display:grid;grid-template-columns:1.2fr 1fr;gap:5%}
+
+.body{display:grid;grid-template-columns:1.2fr 1fr;column-gap:5%}
 h2{font-size:clamp(36px,4vw,55px);line-height:1.05;letter-spacing:-.03em;margin:12px 0}
 .tagline{font-size:25px;line-height:1.2;margin:0 0 20px;color:var(--gold);font-style:italic}
 .desc,.features,.about p,footer,.ai-note{color:var(--muted)}
@@ -95,3 +95,4 @@ article,#projects,#about{scroll-margin-top:66px}
 .thespian .gallery .artwork{align-self:center}
 @media(max-width:759px){header{padding-top:min(63vw,460px)}}
 @media(min-width:760px) and (max-width:1100px){header img{object-fit:contain;right:-3%}}
+@media(min-width:760px){.project{scroll-margin-top:calc(84px + var(--picker-height,0px))}}
