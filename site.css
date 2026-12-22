@@ -96,3 +96,4 @@ article,#projects,#about{scroll-margin-top:66px}
 @media(max-width:759px){header{padding-top:min(63vw,460px)}}
 @media(min-width:760px) and (max-width:1100px){header img{object-fit:contain;right:-3%}}
 @media(min-width:760px){.project{scroll-margin-top:calc(84px + var(--picker-height,0px))}}
+.foot-brand{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--fg);font:600 14px Cinzel,Georgia,serif}
