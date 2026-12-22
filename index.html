@@ -8,244 +8,19 @@
 <meta property="og:title" content="WickedHanschen · Tools for roleplayers in Azeroth">
 <meta property="og:description" content="Free, open-source World of Warcraft add-ons and tools for roleplayers.">
 <meta property="og:image" content="https://wickedhanschen.github.io/assets/site-banner.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="400">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="1030">
 <meta property="og:image:alt" content="WickedHanschen: small tools for the stories you tell in Azeroth">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WickedHanschen">
 <meta property="og:url" content="https://wickedhanschen.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#120e0b">
+<meta name="theme-color" content="#10131f">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/cinzel-normal-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ebgaramond-normal-latin-5.woff2" as="font" type="font/woff2" crossorigin>
 <link href="fonts/fonts.css" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0f0c0a;
-    --bg-2: #17120e;
-    --ink: #efe6d6;
-    --muted: #b6a891;
-    --gold: #e8b94a;
-    --gold-2: #f6d98a;
-    --gold-dim: #8a6a2a;
-    --line: rgba(232, 185, 74, .28);
-    --radius: 18px;
-    --serif: "EB Garamond", Georgia, serif;
-    --display: "Cinzel", "Trajan Pro", Georgia, serif;
-    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(232,185,74,.10), transparent 60%),
-      radial-gradient(900px 500px at -10% 30%, rgba(120,60,160,.10), transparent 60%),
-      var(--bg);
-    color: var(--ink);
-    font: 400 1.1rem/1.6 var(--serif);
-    -webkit-font-smoothing: antialiased;
-  }
-  main, header, footer, nav { position: relative; z-index: 1; }
-  a { color: var(--gold-2); text-decoration-color: rgba(246,217,138,.4); text-underline-offset: 3px; }
-  a:hover { color: #fff; }
-  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
-
-  /* nav */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    background: rgba(15,12,10,.86);
-    border-bottom: 1px solid rgba(232,185,74,.14);
-  }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
-  .brand { display: flex; align-items: center; gap: .6rem; font: 800 1rem/1 var(--display); letter-spacing: .08em; color: var(--gold); text-decoration: none; }
-  .brand svg { width: 28px; height: 28px; }
-  nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; font: 500 .9rem/1 var(--sans); }
-  nav ul a { color: var(--muted); text-decoration: none; }
-  nav ul a:hover { color: var(--gold-2); }
-  @media (max-width: 640px) {
-    /* the links move to their own row, which scrolls sideways */
-    nav .wrap { flex-wrap: wrap; height: auto; row-gap: .2rem; padding-top: .75rem; }
-    nav ul {
-      order: 3; width: 100%; gap: 1.15rem; padding: .55rem 0 .8rem;
-      overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-      -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
-      mask-image: linear-gradient(90deg, #000 85%, transparent);
-    }
-    nav ul::-webkit-scrollbar { display: none; }
-    nav ul li { flex: none; }
-  }
-
-  /* hero */
-  .hero { padding: clamp(4rem, 10vw, 7.5rem) 0 clamp(3rem, 7vw, 5rem); text-align: center; }
-  .eyebrow { font: 600 .78rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
-  .hero h1 {
-    margin: 1.1rem auto .9rem; max-width: 16ch;
-    font: 800 clamp(2.3rem, 6.2vw, 4.4rem)/1.08 var(--display);
-    letter-spacing: .02em;
-    background: linear-gradient(180deg, #fbe7b0 0%, #e8b94a 55%, #b88524 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    text-shadow: 0 2px 30px rgba(232,185,74,.12);
-  }
-  .hero p.lead { margin: 0 auto; max-width: 40rem; font-size: clamp(1.15rem, 2.2vw, 1.35rem); color: var(--muted); }
-  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2.2rem; }
-  .btn {
-    display: inline-flex; align-items: center; gap: .5rem;
-    padding: .8rem 1.3rem; border-radius: 10px;
-    font: 600 .95rem/1 var(--sans); text-decoration: none;
-    border: 1px solid var(--gold-dim); color: var(--gold-2);
-    background: rgba(232,185,74,.06);
-    transition: transform .15s ease, background .15s ease, border-color .15s ease;
-  }
-  .btn:hover { transform: translateY(-1px); border-color: var(--gold); background: rgba(232,185,74,.12); color: #fff; }
-  .btn.primary {
-    color: #2a1a05; border-color: #f2cd6a;
-    background: linear-gradient(180deg, #f6d98a, #e0a93a);
-    box-shadow: 0 6px 24px rgba(232,185,74,.25);
-  }
-  .btn.primary:hover { color: #1a1003; background: linear-gradient(180deg, #fbe5a6, #e8b94a); }
-  .btn svg { width: 18px; height: 18px; flex: none; }
-
-  .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 2.6rem; }
-  .chip {
-    font: 500 .8rem/1 var(--sans); color: var(--muted);
-    padding: .5rem .8rem; border-radius: 999px;
-    border: 1px solid rgba(232,185,74,.18); background: rgba(255,255,255,.02);
-  }
-  .chip b { color: var(--gold-2); font-weight: 600; }
-  .chip.game { display: inline-flex; align-items: center; gap: .4rem; }
-  .meta .chip.game { padding-left: .35rem; }
-  .chip.game img { width: 1.5em; height: 1.5em; margin: -.3em 0; }
-
-  /* divider */
-  .rule { display: flex; align-items: center; gap: 1rem; color: var(--gold); margin: 0 auto 3rem; max-width: 560px; }
-  .rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
-  .rule span { font: 600 .8rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
-
-  /* projects */
-  .projects { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: 4rem; }
-  .project {
-    --tint: 120, 40, 30;
-    position: relative;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background:
-      linear-gradient(180deg, rgba(var(--tint), .30), rgba(var(--tint), .08) 40%, rgba(15,12,10,.6)),
-      var(--bg-2);
-    box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
-    overflow: hidden;
-    scroll-margin-top: 84px;
-  }
-  .project.trp3 { --tint: 110, 30, 28; }
-  .project.thespian { --tint: 76, 40, 120; }
-  .project.azsig { --tint: 28, 58, 96; }
-  .project.tom { --tint: 22, 84, 88; }
-  .project.compendium { --tint: 96, 66, 22; }
-  .chatlog { border-radius: 12px; border: 1px solid rgba(232,185,74,.22); background: rgba(0,0,0,.55); box-shadow: 0 16px 40px rgba(0,0,0,.5); padding: 1rem 1.1rem; font: 500 .92rem/1.5 var(--sans); color: #ff8040; }
-  .chatlog p { margin: 0 0 .45rem; }
-  .chatlog p:last-child { margin-bottom: 0; }
-  .chatlog .sys { color: #8fb8c9; font-weight: 400; font-style: italic; }
-  .project .banner { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 400; border-bottom: 1px solid var(--line); }
-  .project .body { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(1.5rem, 4vw, 3rem); padding: clamp(1.5rem, 4vw, 2.75rem); }
-  @media (max-width: 860px) { .project .body { grid-template-columns: 1fr; } }
-  .kind { font: 600 .74rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
-  .project h2 { margin: .7rem 0 .2rem; font: 800 clamp(1.7rem, 3.4vw, 2.3rem)/1.15 var(--display); color: var(--gold-2); letter-spacing: .02em; }
-  .tagline { margin: 0 0 1rem; font-style: italic; color: var(--muted); font-size: 1.2rem; }
-  .project p.desc { margin: 0 0 1.3rem; }
-  .project code { font: 500 .88em/1 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--gold-2); background: rgba(232,185,74,.08); padding: .15em .4em; border-radius: 5px; }
-  ul.features { list-style: none; padding: 0; margin: 0 0 1.6rem; display: grid; gap: .65rem; }
-  ul.features li { position: relative; padding-left: 1.6rem; }
-  ul.features li::before { content: "✦"; position: absolute; left: 0; top: .05em; color: var(--gold); font-size: .9em; }
-  ul.features b { color: var(--ink); font-weight: 600; }
-  .meta { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.6rem; }
-  .meta .chip { font-size: .76rem; padding: .42rem .7rem; }
-  .links { display: flex; flex-wrap: wrap; gap: .7rem; }
-
-  .gallery { display: grid; gap: 1rem; align-content: start; }
-  .gallery.two { grid-template-columns: 1fr 1fr; }
-  @media (max-width: 520px) { .gallery.two { grid-template-columns: 1fr; } }
-  figure { margin: 0; }
-  .shot {
-    display: block; width: 100%; height: auto; border-radius: 12px;
-    border: 1px solid rgba(232,185,74,.22);
-    box-shadow: 0 16px 40px rgba(0,0,0,.5);
-    background: #000; cursor: zoom-in;
-    transition: transform .2s ease;
-  }
-  .shot:hover { transform: scale(1.015); }
-  figcaption { margin-top: .5rem; font: 400 .8rem/1.4 var(--sans); color: var(--muted); text-align: center; }
-
-  /* about */
-  .about {
-    margin: 1rem auto 5rem; max-width: 780px; text-align: center;
-    padding: clamp(2rem, 5vw, 3rem); border-radius: var(--radius);
-    border: 1px dashed var(--line); background: rgba(255,255,255,.015);
-  }
-  .about h2 { margin: 0 0 .8rem; font: 800 1.6rem/1.2 var(--display); color: var(--gold-2); }
-  .about p { margin: 0 0 1rem; color: var(--muted); text-wrap: balance; }
-  .hero p.lead, .tagline, .project p.desc, ul.features li { text-wrap: pretty; }
-  .about .ai-note { margin: 0 0 1rem; padding: 1rem 1.1rem; border-radius: 12px; border: 1px solid rgba(217,119,87,.35); background: rgba(217,119,87,.08); }
-  .about .ai-note p { margin: 0; color: var(--ink); font-size: 1rem; }
-  .about .ai-note b { color: #e8a07f; }
-  .about .principles { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.4rem 0 1.6rem; }
-
-  footer { border-top: 1px solid rgba(232,185,74,.14); padding: 2.6rem 0 2.8rem; color: var(--muted); font: 400 .82rem/1.6 var(--sans); text-align: center; }
-  footer .wrap { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
-  footer .foot-brand { display: flex; align-items: center; gap: .55rem; font: 800 .9rem/1 var(--display); letter-spacing: .08em; color: var(--gold); }
-  footer .foot-brand svg { width: 22px; height: 22px; }
-  footer .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.4rem; list-style: none; margin: 0; padding: 0; font-weight: 500; }
-  footer .foot-links a { color: var(--muted); text-decoration: none; }
-  footer .foot-links a:hover { color: var(--gold-2); }
-  footer .counter { display: block; height: 20px; border-radius: 4px; }
-  footer .legal { max-width: 640px; margin: 0; font-size: .76rem; opacity: .75; text-wrap: balance; }
-  footer .copy { margin: 0; font-size: .78rem; }
-
-  /* lightbox */
-  dialog.lightbox { padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 92vh; }
-  dialog.lightbox::backdrop { background: rgba(5,4,3,.88); backdrop-filter: blur(4px); }
-  dialog.lightbox img { display: block; max-width: 94vw; max-height: 92vh; border-radius: 12px; border: 1px solid var(--line); }
-
-  /* phones */
-  @media (max-width: 560px) {
-    .wrap { width: calc(100% - 1.5rem); }
-    .eyebrow { letter-spacing: .14em; line-height: 1.5; }
-    .hero .cta .btn { flex: 1 1 100%; justify-content: center; }
-    .project { scroll-margin-top: 112px; border-radius: 14px; }
-    .project .body { padding: 1.4rem 1.15rem 1.5rem; }
-    .project h2 { font-size: 1.65rem; }
-    .tagline { font-size: 1.1rem; }
-    .links .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
-    .about { padding: 1.6rem 1.15rem; }
-    .about .btn { max-width: 100%; }
-  }
-
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
-</style>
-</head>
-<body>
-
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="WickedHanschen, home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#sigil"/></svg>
-      WICKEDHANSCHEN
-    </a>
-    <ul>
-      <li><a href="#thespian">Thespian</a></li>
-      <li><a href="#azeroth-signature">Azeroth Signature</a></li>
-      <li><a href="#thank-o-matic">Thank-o-Matic</a></li>
-      <li><a href="#trp3-editor">TRP3 Editor</a></li>
-      <li><a href="#azeroth-compendium">Azeroth Compendium</a></li>
-      <li class="opt"><a href="https://github.com/WickedHanschen">GitHub</a></li>
-    </ul>
-  </div>
-</nav>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<link rel="stylesheet" href="site.css"></head><body><nav aria-label="Main"><div class="wrap"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#sigil"/></svg>WickedHanschen</a><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/WickedHanschen" class="gh" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub ↗</a></div></nav><svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7b0"/><stop offset="1" stop-color="#c98f25"/></linearGradient>
     <symbol id="sigil" viewBox="0 0 32 32">
@@ -257,26 +32,24 @@
   </defs>
 </svg>
 
-<header id="top" class="hero">
-  <div class="wrap">
-    <div class="eyebrow">World of Warcraft · Roleplay tools</div>
-    <h1>Small tools for the stories you tell in Azeroth</h1>
-    <p class="lead">Free, open-source add-ons and apps for roleplayers. Each one does a single job, stays out of your way and leaves you in control.</p>
-    <div class="cta">
-      <a class="btn primary" href="#projects">See the projects</a>
-      <a class="btn" href="https://github.com/WickedHanschen"><svg aria-hidden="true"><use href="#i-gh"/></svg>Follow on GitHub</a>
-    </div>
-  </div>
+<header id="top" class="wrap">
+<img src="assets/desk.svg" alt="" width="760" height="470">
+<div class="eyebrow">World of Warcraft &nbsp; / &nbsp; Roleplay</div>
+<h1>Small tools for the<br> stories you tell <br><em>in Azeroth.</em></h1>
+<p>Free, open-source tools for roleplayers. Give your character a voice, write their story and explore the world they live in.</p>
 </header>
-
 <main id="projects" class="wrap">
-  <div class="rule"><span>The projects</span></div>
-
-  <div class="projects">
+<div class="rule">Choose a project</div>
+<div class="shelf"><a href="#thespian" style="--accent:#ef9f86"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 10Q19 17 36 10V24Q34 38 20 40Q4 36 4 22Z M10 20L16 22M24 22L30 20M14 28Q20 36 26 28 M13 8L15 3L44 8L41 22L38 26"/></svg><small>Add-on</small><strong>Thespian</strong><span>Emote soundboard</span></a>
+<a href="#azeroth-signature" style="--accent:#eace89"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 39L23 14L41 4L38 20L23 31L12 31M7 39L35 11M20 40Q23 33 27 38T43 36"/></svg><small>Add-on</small><strong>Azeroth Signature</strong><span>Custom chat signatures</span></a>
+<a href="#thank-o-matic" style="--accent:#95d9ae"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M23 41L6 23C-4 9 15 1 23 14C31 1 50 9 40 23Z M23 18V32M16 25H30"/></svg><small>Add-on</small><strong>Thank-o-Matic</strong><span>Automatic buff thanks</span></a>
+<a href="#trp3-editor" style="--accent:#9ec6fa"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6H42V35H4ZM23 35V41M14 41H32M10 28Q15 20 21 28M15 13a4 4 0 1 0 .1 0M26 15H36M26 21H36M26 27H32"/></svg><small>App</small><strong>TRP3 Editor</strong><span>Desktop profile editor</span></a>
+<a href="#azeroth-compendium" style="--accent:#c9afff"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M23 13Q14 6 3 10V36Q14 32 23 39Q32 32 43 36V10Q32 6 23 13V39M10 17L17 19M10 23L17 25M30 19L37 17M30 25L37 23"/></svg><small>Web</small><strong>Compendium</strong><span>Azeroth lore guide</span></a></div>
+<div class="projects">
 
     <!-- THESPIAN -->
     <article class="project thespian" id="thespian">
-      <img class="banner" src="assets/thespian-banner.png" width="1280" height="400" alt="Thespian: the emote soundboard for your roleplay">
+      <img loading="lazy" class="banner" src="assets/thespian-banner.png" width="1280" height="400" alt="Thespian: the emote soundboard for your roleplay">
       <div class="body">
         <div>
           <div class="kind">In-game add-on · Lua</div>
@@ -311,11 +84,11 @@
           </figure>
         </div>
       </div>
-    </article>
+      <a class="back" href="#projects">↑ All projects</a></article>
 
     <!-- AZEROTH SIGNATURE -->
     <article class="project azsig" id="azeroth-signature">
-      <img class="banner" src="assets/azsig-banner.png" width="1280" height="400" alt="Azeroth Signature: your signature in Azeroth">
+      <img loading="lazy" class="banner" src="assets/azsig-banner.png" width="1280" height="400" alt="Azeroth Signature: your signature in Azeroth">
       <div class="body">
         <div>
           <div class="kind">In-game add-on · Lua</div>
@@ -346,11 +119,11 @@
           </figure>
         </div>
       </div>
-    </article>
+      <a class="back" href="#projects">↑ All projects</a></article>
 
     <!-- THANK-O-MATIC -->
     <article class="project tom" id="thank-o-matic">
-      <img class="banner" src="assets/thankomatic-banner.png" width="1280" height="400" alt="Thank-o-Matic: a marvel of gnomish engineering">
+      <img loading="lazy" class="banner" src="assets/thankomatic-banner.png" width="1280" height="400" alt="Thank-o-Matic: a marvel of gnomish engineering">
       <div class="body">
         <div>
           <div class="kind">In-game add-on · Lua</div>
@@ -386,11 +159,11 @@
           </figure>
         </div>
       </div>
-    </article>
+      <a class="back" href="#projects">↑ All projects</a></article>
 
     <!-- TRP3 EDITOR -->
     <article class="project trp3" id="trp3-editor">
-      <img class="banner" src="assets/trp3-banner.png" width="1280" height="400" alt="TRP3 Editor: edit your Total RP 3 profiles outside the game, safely">
+      <img loading="lazy" class="banner" src="assets/trp3-banner.png" width="1280" height="400" alt="TRP3 Editor: edit your Total RP 3 profiles outside the game, safely">
       <div class="body">
         <div>
           <div class="kind">Desktop app · C#</div>
@@ -425,11 +198,11 @@
           </figure>
         </div>
       </div>
-    </article>
+      <a class="back" href="#projects">↑ All projects</a></article>
 
     <!-- AZEROTH COMPENDIUM -->
     <article class="project compendium" id="azeroth-compendium">
-      <img class="banner" src="assets/compendium-banner.png" width="1280" height="400" alt="The Azeroth Compendium: a lore companion to the world of Warcraft">
+      <img loading="lazy" class="banner" src="assets/compendium-banner.png" width="1360" height="680" alt="The Azeroth Compendium: a lore companion to the world of Warcraft">
       <div class="body">
         <div>
           <div class="kind">Website · Lore companion</div>
@@ -440,7 +213,7 @@
             <li><b>Volumes</b> that follow the story game by game, with the alternate timelines kept on their own branches.</li>
             <li><b>A searchable codex</b> of places, factions, peoples, classes, professions, figures, artifacts and events, filtered by category or volume.</li>
             <li><b>Every entry tells you where it happens,</b> paragraph by paragraph, and links to related entries and to Warcraft Wiki.</li>
-            <li><b>Maps and a timeline,</b> plus the dungeons, raids and delves tied to each event.</li>
+            <li><b>An illustrated Atlas and a timeline,</b> plus the dungeons, raids and delves tied to each event.</li>
             <li><b>Works anywhere:</b> desktop, phone, and on iPhone it can sit on the home screen like an app.</li>
           </ul>
           <div class="meta">
@@ -456,12 +229,12 @@
         </div>
         <div class="gallery">
           <figure>
-            <img class="shot" src="assets/compendium-map.png" width="840" height="975" loading="lazy" alt="The map of the Eastern Kingdoms in the Azeroth Compendium, with places to open">
-            <figcaption>One of the maps: every place opens its entry</figcaption>
+            <img class="shot" src="assets/compendium-map.png" width="1360" height="1160" loading="lazy" alt="The map of the Eastern Kingdoms in the Azeroth Compendium, with places to open">
+            <figcaption>Eastern Kingdoms in the interactive Atlas</figcaption>
           </figure>
         </div>
       </div>
-    </article>
+      <a class="back" href="#projects">↑ All projects</a></article>
 
   </div>
 
@@ -473,9 +246,7 @@
       <span class="chip">Your data stays local</span>
       <span class="chip">Feels native to WoW</span>
     </div>
-    <div class="ai-note">
-      <p><b>Vibecoded with Claude.</b> The code for these projects, and for this site, was written by <a href="https://claude.ai">Claude</a>, Anthropic's AI, following my ideas and directions. I choose what to build, test everything in game and take care of maintenance.</p>
-    </div>
+    <div class="ai-note">The original projects were built with Claude. I used OpenAI Codex to redesign this site and the Azeroth Compendium.</div>
     <p>Found a bug or have an idea? Open an issue on the project's GitHub page. Pull requests are welcome too.</p>
     <a class="btn" href="https://github.com/WickedHanschen"><svg aria-hidden="true"><use href="#i-gh"/></svg>github.com/WickedHanschen</a>
   </section>
@@ -499,17 +270,56 @@
   </div>
 </footer>
 
-<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot"><button aria-label="Close screenshot">×</button>
   <img alt="">
 </dialog>
 
 <script>
-  document.getElementById('y').textContent = new Date().getFullYear();
-  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
-  document.querySelectorAll('.shot').forEach(img => img.addEventListener('click', () => {
-    lbImg.src = img.src; lbImg.alt = img.alt; lb.showModal();
-  }));
-  lb.addEventListener('click', () => lb.close());
+document.getElementById('y').textContent = new Date().getFullYear();
+const projects = [...document.querySelectorAll('.project')];
+const links = [...document.querySelectorAll('.shelf a')];
+function selectProject(hash, scroll) {
+  const active = projects.find(p => '#'+p.id === hash);
+  if (!active) return;
+  for (const p of projects) p.hidden = p !== active;
+  for (const link of links) {
+    if (link.hash===hash) link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  }
+  if (scroll) {
+    active.tabIndex = -1;
+    active.focus({preventScroll:true});
+    document.querySelector(innerWidth < 760 ? hash : '#projects').scrollIntoView();
+  }
+}
+selectProject('#thespian',false);
+selectProject(location.hash,true);
+window.addEventListener('hashchange',()=>selectProject(location.hash,true));
+for(const a of document.querySelectorAll('a[href^="#"]')){
+  a.addEventListener('click',()=>{if(a.hash===location.hash)selectProject(a.hash,true)});
+}
+for (const project of projects) {
+  const banner = project.querySelector('.banner');
+  banner.className='shot';
+  const figure = document.createElement('figure');
+  figure.className='artwork';
+  figure.append(banner);
+  project.querySelector('.gallery').append(figure);
+}
+const dialog=document.querySelector('dialog');
+for(const img of document.querySelectorAll('.shot')){
+  const button=document.createElement('button');
+  button.className='enlarge';
+  button.setAttribute('aria-label','Enlarge '+img.alt);
+  img.replaceWith(button);
+  button.append(img);
+  button.onclick=()=>{
+    const full=dialog.querySelector('img');
+    full.src=img.src;
+    full.alt=img.alt;
+    dialog.showModal();
+  };
+}
+dialog.onclick=()=>dialog.close();
 </script>
-</body>
-</html>
+</body></html>
